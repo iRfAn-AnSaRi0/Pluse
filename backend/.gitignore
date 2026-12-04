@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+pulse.db
+pulse.db-shm
+pulse.db-wal
+coverage/
