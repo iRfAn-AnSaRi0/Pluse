@@ -27,7 +27,7 @@ router.get("/", (req: AuthRequest, res) => {
 });
 
 // Mock top-up
-router.post("/topup", (req: AuthRequest, res) => {
+router.post("/topups", (req: AuthRequest, res) => {
   const amount = Number(req.body.amount);
 
   if (!Number.isInteger(amount) || amount <= 0 || amount > 1000) {

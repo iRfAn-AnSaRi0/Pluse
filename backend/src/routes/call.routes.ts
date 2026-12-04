@@ -16,7 +16,7 @@ const router = Router();
 router.use(authenticateToken);
 
 // Start call
-router.post("/start", (req: AuthRequest, res) => {
+router.post("/", (req: AuthRequest, res) => {
   try {
     const result = startCall(req.user!.userId);
 

@@ -6,7 +6,7 @@ import { generateToken } from "../services/token.service.js";
 const router = Router();
 
 // Send OTP
-router.post("/send-otp", (req, res) => {
+router.post("/otp/request", (req, res) => {
   const { phone } = req.body;
 
   if (phone !== "+910000000001") {
@@ -21,10 +21,12 @@ router.post("/send-otp", (req, res) => {
     message: "OTP generated successfully",
     ...(process.env.NODE_ENV !== "production" && { devOtp: otp }),
   });
+
+  console.log(`OTP for ${phone}: ${otp}`);
 });
 
 // Verify OTP
-router.post("/verify-otp", (req, res) => {
+router.post("/otp/verify", (req, res) => {
   const { phone, otp } = req.body;
 
   if (!phone || !otp) {
@@ -32,6 +34,9 @@ router.post("/verify-otp", (req, res) => {
       message: "Phone and OTP are required",
     });
   }
+
+  console.log("VERIFY PHONE:", phone);
+console.log("VERIFY OTP:", otp);
 
   const isValid = verifyOtp(phone, otp);
 
